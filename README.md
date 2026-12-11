@@ -1,5 +1,10 @@
 # india-bank-holidays
 
+[![npm version](https://img.shields.io/npm/v/india-bank-holidays.svg)](https://www.npmjs.com/package/india-bank-holidays)
+[![npm downloads](https://img.shields.io/npm/dm/india-bank-holidays.svg)](https://www.npmjs.com/package/india-bank-holidays)
+[![CI](https://github.com/vjymisal0/india-bank-holidays/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/india-bank-holidays/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Indian **bank holidays per RBI regional office**, plus **bank working-day math**.
 Zero dependencies, works offline, and the data comes straight from the
 [Reserve Bank of India holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx).

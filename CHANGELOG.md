@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.1
+
+- Added GitHub Sponsors and Buy Me a Coffee funding links.
+- Added `package-lock.json` so the release audit runs against pinned dependencies.
+- First release published from CI with npm provenance.
+
+## 1.0.0
+
+- Bank holidays per RBI regional office for 2020–2026, scraped from the RBI holiday matrix.
+- City, alias and state lookup that resolves to the right RBI regional office.
+- 2nd and 4th Saturday rules and IST date helpers.
+- Bank working-day API: check a date, find the next or previous working day, add working days.
+- CLI and TypeScript types.
