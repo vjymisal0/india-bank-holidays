@@ -46,8 +46,8 @@ bank working-day math. Developers hand-code it and get it wrong.
 
 - Source: `https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx`. It takes a POST with view state,
   `drRegionalOffice`, `drMonth` (1–12; "All Months" returns nothing) and `drYear`.
-- The combined page only gives one merged description per day. To get the right holiday **name per
-  city**, the script queries each region per month (34 × 12 requests per year, about 1 second apart).
+- The page gives one merged description per day (the same text even when one region is queried), so
+  the script fetches "Select All" once per month (12 requests per year, 1.5 s apart). Holiday names are per day.
 - Marks: `•` = NI Act holiday, `■` = banks' closing of accounts (1 April). Both mean banks are closed
   to the public, so both are stored with a `type`.
 - Bundled years: 2020–2026. 2027 gets added when RBI publishes it, usually late December.
