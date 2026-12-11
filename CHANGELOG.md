@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
+
 ## 1.0.1
 
 - Added GitHub Sponsors and Buy Me a Coffee funding links.
