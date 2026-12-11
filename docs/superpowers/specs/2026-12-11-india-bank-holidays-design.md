@@ -51,7 +51,7 @@ bank working-day math. Developers hand-code it and get it wrong.
 - Marks: `•` = NI Act holiday, `■` = banks' closing of accounts (1 April). Both mean banks are closed
   to the public, so both are stored with a `type`.
 - Bundled years: 2020–2026. 2027 gets added when RBI publishes it, usually late December.
-- Shape: `src/data/<year>.js` exports `{ "<YYYY-MM-DD>": { "<Region>": ["name", "type"] } }`.
+- Shape: `src/data/<year>.js` exports `{ regions: string[], holidays: { "<YYYY-MM-DD>": { name, ni?: Region[], close?: Region[] } } }`.
 
 ## API (all dates are `YYYY-MM-DD` strings or `Date`, read as the IST calendar date)
 
