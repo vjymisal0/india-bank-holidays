@@ -1,0 +1,93 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  isBankHoliday, getBankHoliday, isBankWorkingDay, nextBankWorkingDay, previousBankWorkingDay,
+  addBankWorkingDays, countBankWorkingDays, listBankHolidays, AVAILABLE_YEARS,
+  BankHolidayDataError, RegionError,
+} from '../src/index.js';
+
+test('AVAILABLE_YEARS covers 2020-2026', () => {
+  assert.deepEqual(AVAILABLE_YEARS, [2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+});
+
+test('getBankHoliday: weekend rules', () => {
+  assert.deepEqual(getBankHoliday('2026-03-14', 'Mumbai'), {
+    date: '2026-03-14', region: 'Mumbai', name: 'Second Saturday', type: 'second-saturday',
+  });
+  assert.equal(getBankHoliday('2026-03-28', 'Mumbai').type, 'fourth-saturday');
+  assert.equal(getBankHoliday('2026-03-29', 'Mumbai').type, 'sunday');
+  assert.equal(getBankHoliday('2026-03-07', 'Mumbai'), null);
+});
+
+test('getBankHoliday: RBI holidays differ by region', () => {
+  const holi = getBankHoliday('2026-03-03', 'Mumbai');
+  assert.equal(holi.type, 'ni-act');
+  assert.match(holi.name, /Holi/);
+  assert.equal(isBankHoliday('2026-03-03', 'Mumbai'), true);
+  assert.equal(isBankHoliday('2026-03-04', 'Mumbai'), false);
+  assert.equal(isBankHoliday('2026-03-04', 'Agartala'), true);
+  assert.equal(getBankHoliday('2026-04-01', 'Mumbai').type, 'closing-of-accounts');
+});
+
+test('getBankHoliday: RBI holiday on a 3rd Saturday is still a holiday', () => {
+  assert.equal(getBankHoliday('2026-03-21', 'Mumbai').type, 'ni-act');
+});
+
+test('region aliases and states work everywhere', () => {
+  assert.equal(isBankHoliday('2026-03-03', 'Bombay'), true);
+  assert.equal(isBankHoliday('2026-03-03', 'Maharashtra'), true);
+  assert.equal(getBankHoliday('2026-03-03', 'MH').region, 'Mumbai');
+  assert.throws(() => isBankHoliday('2026-03-03', 'Gotham'), RegionError);
+});
+
+test('Date inputs use the IST calendar date', () => {
+  // 2026-03-02T20:00Z is 2026-03-03 01:30 IST (Holi in Mumbai).
+  assert.equal(isBankHoliday(new Date('2026-03-02T20:00:00Z'), 'Mumbai'), true);
+});
+
+test('isBankWorkingDay is the inverse of isBankHoliday', () => {
+  assert.equal(isBankWorkingDay('2026-03-02', 'Mumbai'), true);
+  assert.equal(isBankWorkingDay('2026-03-03', 'Mumbai'), false);
+});
+
+test('nextBankWorkingDay / previousBankWorkingDay skip holiday clusters', () => {
+  assert.equal(nextBankWorkingDay('2026-03-30', 'Mumbai'), '2026-04-02'); // 31 Mar holiday, 1 Apr closing
+  assert.equal(nextBankWorkingDay('2026-03-21', 'Mumbai'), '2026-03-23'); // Sun in between
+  assert.equal(previousBankWorkingDay('2026-04-02', 'Mumbai'), '2026-03-30');
+  assert.equal(nextBankWorkingDay('2026-03-02', 'Mumbai'), '2026-03-04');
+});
+
+test('addBankWorkingDays: positive, zero and negative', () => {
+  assert.equal(addBankWorkingDays('2026-03-30', 2, 'Mumbai'), '2026-04-04'); // 2 Apr, then 4 Apr (1st Saturday)
+  assert.equal(addBankWorkingDays('2026-03-02', 0, 'Mumbai'), '2026-03-02');
+  assert.equal(addBankWorkingDays('2026-03-03', 0, 'Mumbai'), '2026-03-04');
+  assert.equal(addBankWorkingDays('2026-04-02', -1, 'Mumbai'), '2026-03-30');
+  assert.throws(() => addBankWorkingDays('2026-03-02', 1.5, 'Mumbai'), TypeError);
+});
+
+test('countBankWorkingDays is inclusive of both ends', () => {
+  assert.equal(countBankWorkingDays('2026-03-01', '2026-03-31', 'Mumbai'), 19);
+  assert.equal(countBankWorkingDays('2026-03-02', '2026-03-02', 'Mumbai'), 1);
+  assert.equal(countBankWorkingDays('2026-03-31', '2026-03-01', 'Mumbai'), 19); // order does not matter
+});
+
+test('listBankHolidays: sorted, RBI-only by default', () => {
+  const march = listBankHolidays(2026, 'Mumbai', { month: 3 });
+  assert.deepEqual(march.map((h) => h.date), ['2026-03-03', '2026-03-19', '2026-03-21', '2026-03-26', '2026-03-31']);
+  const withWeekends = listBankHolidays(2026, 'Mumbai', { month: 3, includeWeekends: true });
+  assert.equal(withWeekends.length, 12);
+  assert.ok(withWeekends.every((h, i, a) => i === 0 || a[i - 1].date < h.date));
+  assert.equal(listBankHolidays(2026, 'Mumbai').length, 22);
+  assert.throws(() => listBankHolidays(2026, 'Mumbai', { month: 13 }), RangeError);
+});
+
+test('years without data throw instead of guessing', () => {
+  assert.throws(() => isBankHoliday('2019-12-31', 'Mumbai'), BankHolidayDataError);
+  assert.throws(() => listBankHolidays(2027, 'Mumbai'), BankHolidayDataError);
+  assert.throws(() => nextBankWorkingDay('2026-12-31', 'Mumbai'), BankHolidayDataError);
+  try {
+    isBankHoliday('2027-01-04', 'Mumbai');
+  } catch (e) {
+    assert.equal(e.year, 2027);
+  }
+});
