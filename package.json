@@ -47,6 +47,6 @@
   },
   "homepage": "https://github.com/vjymisal0/india-bank-holidays#readme",
   "engines": {
-    "node": ">=18"
+    "node": ">=18.3"
   }
 }
