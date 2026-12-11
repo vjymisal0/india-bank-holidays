@@ -1,0 +1,52 @@
+{
+  "name": "india-bank-holidays",
+  "version": "1.0.0",
+  "description": "Indian bank holidays per RBI regional office (2nd/4th Saturdays, NI Act holidays) with bank working-day math. Zero dependencies, offline data from RBI.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "india-bank-holidays": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "fetch-data": "node scripts/fetch-rbi.mjs"
+  },
+  "keywords": [
+    "india",
+    "bank-holidays",
+    "rbi",
+    "holidays",
+    "business-days",
+    "working-days",
+    "second-saturday",
+    "negotiable-instruments-act",
+    "neft",
+    "emi",
+    "fintech",
+    "payroll"
+  ],
+  "author": "vjymisal0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vjymisal0/india-bank-holidays.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vjymisal0/india-bank-holidays/issues"
+  },
+  "homepage": "https://github.com/vjymisal0/india-bank-holidays#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
