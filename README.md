@@ -164,6 +164,10 @@ Add `--json` for machine-readable output. Usage errors exit with code 2, and dat
 > matrix at the time of the release. For anything legally binding, confirm with RBI or your bank.
 > The 2nd/4th Saturday rule has applied since September 2015, and all bundled years follow it.
 
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
+
 ## License
 
 MIT © [vjymisal0](https://github.com/vjymisal0). Holiday data © Reserve Bank of India, public information.

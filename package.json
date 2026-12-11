@@ -1,6 +1,10 @@
 {
   "name": "india-bank-holidays",
   "version": "1.0.0",
+  "funding": [
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
+  ],
   "description": "Indian bank holidays per RBI regional office (2nd/4th Saturdays, NI Act holidays) with bank working-day math. Zero dependencies, offline data from RBI.",
   "type": "module",
   "main": "./src/index.js",
