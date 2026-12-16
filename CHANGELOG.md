@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Ship CHANGELOG.md in the npm package.
+
 ## 1.0.2
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
