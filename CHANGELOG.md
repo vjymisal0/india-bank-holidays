@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
 - Ship CHANGELOG.md in the npm package.
+- LICENSE and README follow the package standard (License, then Support last).
 
 ## 1.0.2
 
