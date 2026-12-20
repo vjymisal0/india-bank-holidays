@@ -58,7 +58,7 @@ so `new Date('2026-03-02T20:00:00Z')` is 3 March. All returned dates are `'YYYY-
 | `listBankHolidays(year, region, { month?, includeWeekends? })` | sorted `BankHoliday[]`. RBI holidays only, unless `includeWeekends: true` |
 | `resolveRegion(input)` | canonical RBI office name |
 | `REGIONS` | the 34 RBI offices |
-| `AVAILABLE_YEARS` | `[2020, …, 2026]` |
+| `AVAILABLE_YEARS` | `[2020, …, 2027]` |
 
 `type` is one of:
 
@@ -153,12 +153,14 @@ Add `--json` for machine-readable output. Usage errors exit with code 2, and dat
 
 ## Data
 
-- Source: the [RBI holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx), bundled for **2020–2026**.
+- Source: the [RBI holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx), bundled for **2020–2027**.
+- 2027 is partial: RBI had not yet listed holidays for Mumbai, Belapur, Nagpur, Bhopal, Chandigarh,
+  Jammu and Srinagar. For those offices, 2027 lookups throw `BankHolidayDataError` until a later release adds them.
 - RBI usually publishes the next year's list in late December. A new package version adds it.
 - To refresh the data yourself, run:
 
   ```sh
-  npm run fetch-data -- 2027
+  npm run fetch-data -- 2028
   ```
 
   The script makes 12 requests per year, 1.5 seconds apart. It fails loudly if RBI changes the

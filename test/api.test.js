@@ -6,8 +6,8 @@ import {
   BankHolidayDataError, RegionError,
 } from '../src/index.js';
 
-test('AVAILABLE_YEARS covers 2020-2026', () => {
-  assert.deepEqual(AVAILABLE_YEARS, [2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+test('AVAILABLE_YEARS covers 2020-2027', () => {
+  assert.deepEqual(AVAILABLE_YEARS, [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]);
 });
 
 test('getBankHoliday: weekend rules', () => {
@@ -83,11 +83,22 @@ test('listBankHolidays: sorted, RBI-only by default', () => {
 
 test('years without data throw instead of guessing', () => {
   assert.throws(() => isBankHoliday('2019-12-31', 'Mumbai'), BankHolidayDataError);
-  assert.throws(() => listBankHolidays(2027, 'Mumbai'), BankHolidayDataError);
-  assert.throws(() => nextBankWorkingDay('2026-12-31', 'Mumbai'), BankHolidayDataError);
+  assert.throws(() => listBankHolidays(2028, 'Kolkata'), BankHolidayDataError);
+  assert.throws(() => nextBankWorkingDay('2027-12-31', 'Kolkata'), BankHolidayDataError);
   try {
-    isBankHoliday('2027-01-04', 'Mumbai');
+    isBankHoliday('2028-01-04', 'Kolkata');
   } catch (e) {
-    assert.equal(e.year, 2027);
+    assert.equal(e.year, 2028);
   }
+});
+
+test('2027: offices whose state has not notified holidays yet throw', () => {
+  // RBI's 2027 matrix had no entries for these offices when the data was fetched.
+  for (const region of ['Mumbai', 'Belapur', 'Nagpur', 'Bhopal', 'Chandigarh', 'Jammu', 'Srinagar']) {
+    assert.throws(() => isBankHoliday('2027-01-26', region), BankHolidayDataError, region);
+  }
+  assert.equal(isBankHoliday('2027-01-26', 'Kolkata'), true);
+  assert.equal(getBankHoliday('2027-12-25', 'Chennai').name, 'Christmas Day');
+  assert.equal(nextBankWorkingDay('2026-12-31', 'Kolkata'), '2027-01-02'); // 1 Jan: New Year's Day in Kolkata
+  assert.equal(nextBankWorkingDay('2026-12-31', 'New Delhi'), '2027-01-01');
 });

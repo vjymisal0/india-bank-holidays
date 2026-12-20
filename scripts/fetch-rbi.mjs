@@ -67,8 +67,14 @@ async function buildYear(year) {
     process.stdout.write(`${year}-${pad(month)}: ${m.entries.length} region-days\n`);
     await sleep(DELAY_MS);
   }
-  if (regions.size === 0) throw new Error(`RBI returned no regions for ${year}; it may not be published yet`);
-  return { regions: [...regions].sort(), holidays };
+  // RBI lists every regional office as a column even before that state has notified its
+  // holidays for the year. Keep only offices with at least one holiday, so lookups for a
+  // state that is still pending throw BankHolidayDataError instead of reporting banks open.
+  const withData = new Set(Object.values(holidays).flatMap((h) => [...h.ni, ...h.close]));
+  const pending = [...regions].filter((r) => !withData.has(r)).sort();
+  if (pending.length) process.stdout.write(`${year}: no holidays yet for ${pending.join(', ')}; left out\n`);
+  if (withData.size === 0) throw new Error(`RBI returned no holidays for ${year}; it may not be published yet`);
+  return { regions: [...withData].sort(), holidays };
 }
 
 function writeYear(year, data) {
