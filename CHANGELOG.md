@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Added 2027 bank holidays for 27 of the 34 RBI offices. RBI has not yet listed 2027 holidays for
+  Mumbai, Belapur, Nagpur, Bhopal, Chandigarh, Jammu and Srinagar; lookups for those offices in 2027
+  throw `BankHolidayDataError` instead of reporting banks open.
+- `fetch-data` leaves out offices with no holidays in the fetched year.
+
 ## 1.0.3
 
 - Ship CHANGELOG.md in the npm package.

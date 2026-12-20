@@ -6,5 +6,6 @@ import y2023 from './2023.js';
 import y2024 from './2024.js';
 import y2025 from './2025.js';
 import y2026 from './2026.js';
+import y2027 from './2027.js';
 
-export const DATA = Object.freeze({ 2020: y2020, 2021: y2021, 2022: y2022, 2023: y2023, 2024: y2024, 2025: y2025, 2026: y2026 });
+export const DATA = Object.freeze({ 2020: y2020, 2021: y2021, 2022: y2022, 2023: y2023, 2024: y2024, 2025: y2025, 2026: y2026, 2027: y2027 });
