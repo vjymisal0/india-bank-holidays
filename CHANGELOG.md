@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Fixed the CLI failing for every 2027 date when no `--region` is given. It now reports the offices that
+  have data and names the ones that do not. The JSON output lists those offices in a new `noData` array.
+
 ## 1.1.0
 
 - Added 2027 bank holidays for 27 of the 34 RBI offices. RBI has not yet listed 2027 holidays for

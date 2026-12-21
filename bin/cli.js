@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util';
 import { readFileSync } from 'node:fs';
 import {
   REGIONS, getBankHoliday, nextBankWorkingDay, addBankWorkingDays, listBankHolidays, toISODate,
-  resolveRegion, AVAILABLE_YEARS,
+  resolveRegion, AVAILABLE_YEARS, BankHolidayDataError,
 } from '../src/index.js';
 
 const USAGE = `india-bank-holidays — Indian bank holidays per RBI regional office
@@ -31,6 +31,22 @@ const day = (s) => (s === 'today' ? toISODate(new Date()) : s);
 function needRegion(region) {
   if (!region) throw new UsageError('This command needs --region <city|state>');
   return region;
+}
+
+// RBI can publish a year for some offices first, so one office without data must not hide the rest.
+function checkAllRegions(date) {
+  const closed = [];
+  const noData = [];
+  for (const region of REGIONS) {
+    try {
+      const h = getBankHoliday(date, region);
+      if (h) closed.push(h);
+    } catch (e) {
+      if (!(e instanceof BankHolidayDataError) || !AVAILABLE_YEARS.includes(e.year)) throw e;
+      noData.push(region);
+    }
+  }
+  return { closed, noData };
 }
 
 function main(argv) {
@@ -84,14 +100,17 @@ function main(argv) {
           h ? `${date} ${region}: banks CLOSED (${h.name})` : `${date} ${region}: banks open`,
         );
       }
-      const closed = REGIONS.map((r) => getBankHoliday(date, r)).filter(Boolean);
-      const text = closed.length === 0
-        ? `${date}: banks open in all ${REGIONS.length} RBI regions`
+      const { closed, noData } = checkAllRegions(date);
+      const known = REGIONS.length - noData.length;
+      const scope = `RBI regions${noData.length ? ' with data' : ''}`;
+      let text = closed.length === 0
+        ? `${date}: banks open in all ${known} ${scope}`
         : closed.length === REGIONS.length && closed.every((h) => h.name === closed[0].name)
           ? `${date}: banks closed everywhere (${closed[0].name})`
-          : `${date}: banks closed in ${closed.length} of ${REGIONS.length} regions:\n` +
+          : `${date}: banks closed in ${closed.length} of ${known} ${scope}:\n` +
             closed.map((h) => `  ${h.region.padEnd(20)} ${h.name}`).join('\n');
-      return print({ date, closed }, text);
+      if (noData.length) text += `\nNo ${date.slice(0, 4)} data yet for: ${noData.join(', ')}`;
+      return print({ date, closed, noData }, text);
     }
   }
 }
