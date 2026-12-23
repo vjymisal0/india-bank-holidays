@@ -154,8 +154,7 @@ Add `--json` for machine-readable output. Usage errors exit with code 2, and dat
 ## Data
 
 - Source: the [RBI holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx), bundled for **2020–2027**.
-- 2027 is partial: RBI had not yet listed holidays for Mumbai, Belapur, Nagpur, Bhopal, Chandigarh,
-  Jammu and Srinagar. For those offices, 2027 lookups throw `BankHolidayDataError` until a later release adds them.
+- 2027 is partial: RBI had not yet listed holidays for Belapur, Bhopal, Chandigarh and Srinagar. For those offices, 2027 lookups throw `BankHolidayDataError` until a later release adds them.
 - RBI usually publishes the next year's list in late December. A new package version adds it.
 - To refresh the data yourself, run:
 

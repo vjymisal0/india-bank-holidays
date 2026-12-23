@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- Added the 23 December 2026 holiday that RBI now lists for Chandigarh and Kohima.
+- Added 2027 bank holidays for Mumbai, Nagpur and Jammu. Belapur, Bhopal, Chandigarh and Srinagar are still
+  not listed by RBI.
+- Updated 2027 holiday names to match RBI's current list.
+
 ## 1.1.1
 
 - Fixed the CLI failing for every 2027 date when no `--region` is given. It now reports the offices that
