@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { DATA } from '../src/data/index.js';
 import assert from 'node:assert/strict';
 import {
   isBankHoliday, getBankHoliday, isBankWorkingDay, nextBankWorkingDay, previousBankWorkingDay,
@@ -107,4 +108,21 @@ test('2027: offices whose state has not notified holidays yet throw', () => {
   assert.equal(getBankHoliday('2027-12-25', 'Chennai').name, 'Christmas Day');
   assert.equal(nextBankWorkingDay('2026-12-31', 'Kolkata'), '2027-01-02'); // 1 Jan: New Year's Day in Kolkata
   assert.equal(nextBankWorkingDay('2026-12-31', 'New Delhi'), '2027-01-01');
+});
+
+test('every office listed for a year has holidays in it', () => {
+  for (const year of AVAILABLE_YEARS) {
+    for (const region of DATA[year].regions) {
+      assert.ok(listBankHolidays(year, region).length > 0, `${region} ${year}`);
+    }
+  }
+});
+
+test('2020-2022: offices with no RBI list throw instead of reporting banks open', () => {
+  for (const year of [2020, 2021, 2022]) {
+    for (const region of ['Itanagar', 'Kohima', 'Vijayawada']) {
+      assert.throws(() => isBankHoliday(`${year}-01-26`, region), BankHolidayDataError, `${region} ${year}`);
+    }
+  }
+  assert.equal(isBankHoliday('2023-01-26', 'Kohima'), true);
 });

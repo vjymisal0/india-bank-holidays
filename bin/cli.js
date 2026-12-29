@@ -109,7 +109,7 @@ function main(argv) {
           ? `${date}: banks closed everywhere (${closed[0].name})`
           : `${date}: banks closed in ${closed.length} of ${known} ${scope}:\n` +
             closed.map((h) => `  ${h.region.padEnd(20)} ${h.name}`).join('\n');
-      if (noData.length) text += `\nNo ${date.slice(0, 4)} data yet for: ${noData.join(', ')}`;
+      if (noData.length) text += `\nNo ${date.slice(0, 4)} data for: ${noData.join(', ')}`;
       return print({ date, closed, noData }, text);
     }
   }

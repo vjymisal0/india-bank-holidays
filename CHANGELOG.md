@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- Fixed Itanagar, Kohima and Vijayawada reporting banks open on every weekday holiday in 2020-2022. RBI's matrix has no holidays for them in those years, so lookups now throw `BankHolidayDataError`.
+- `RegionError` no longer suggests unrelated offices for short names such as `Pune`.
+
 ## 1.1.2
 
 - Added the 23 December 2026 holiday that RBI now lists for Chandigarh and Kohima.
