@@ -44,3 +44,8 @@ test('resolveRegion: ambiguous Jammu & Kashmir asks for a city', () => {
 test('resolveRegion: rejects non-strings', () => {
   assert.throws(() => resolveRegion(undefined), TypeError);
 });
+
+test('resolveRegion: does not suggest unrelated offices for a short name', () => {
+  assert.throws(() => resolveRegion('Pune'), (e) => e instanceof RegionError && e.suggestions.length === 0);
+  assert.throws(() => resolveRegion('Kochy'), (e) => e.suggestions[0] === 'Kochi');
+});

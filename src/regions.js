@@ -127,10 +127,12 @@ export function resolveRegion(input) {
       [...AMBIGUOUS[key]],
     );
   }
+  // Allow about one typo per three letters, so short names do not match unrelated offices.
+  const maxDistance = Math.min(3, Math.floor(key.length / 3));
   const suggestions = [...new Set(
     [...LOOKUP.entries()]
       .map(([k, office]) => ({ office, d: distance(key, k) }))
-      .filter(({ d }) => d <= 3)
+      .filter(({ d }) => d <= maxDistance)
       .sort((a, b) => a.d - b.d)
       .map(({ office }) => office),
   )].slice(0, 3);

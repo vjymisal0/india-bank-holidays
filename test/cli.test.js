@@ -41,7 +41,7 @@ test('cli: a partial year never claims to cover every region', () => {
   assert.equal(sunday.status, 0, sunday.stderr);
   assert.doesNotMatch(sunday.stdout, /everywhere/);
   assert.match(sunday.stdout, /closed in 30 of 30 RBI regions with data:/);
-  assert.match(sunday.stdout, /No 2027 data yet for: Belapur, Bhopal, Chandigarh, Srinagar/);
+  assert.match(sunday.stdout, /No 2027 data for: Belapur, Bhopal, Chandigarh, Srinagar/);
   assert.match(run('2027-01-04').stdout, /with data/);
 });
 

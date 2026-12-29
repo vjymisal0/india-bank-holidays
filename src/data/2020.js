@@ -16,12 +16,10 @@ export default {
   "Guwahati",
   "Hyderabad",
   "Imphal",
-  "Itanagar",
   "Jaipur",
   "Jammu",
   "Kanpur",
   "Kochi",
-  "Kohima",
   "Kolkata",
   "Lucknow",
   "Mumbai",
@@ -34,8 +32,7 @@ export default {
   "Shillong",
   "Shimla",
   "Srinagar",
-  "Thiruvananthapuram",
-  "Vijayawada"
+  "Thiruvananthapuram"
  ],
  "holidays": {
   "2020-01-01": {
