@@ -29,24 +29,25 @@ test('cli: date without region lists closed regions', () => {
 });
 
 test('cli: date without region reports offices with no data that year', () => {
-  const r = run('2027-01-01', '--json');
+  const r = run('2021-01-01', '--json');
   assert.equal(r.status, 0, r.stderr);
   const out = JSON.parse(r.stdout);
-  assert.deepEqual(out.noData, ['Belapur', 'Bhopal', 'Chandigarh', 'Srinagar']);
+  assert.deepEqual(out.noData, ['Itanagar', 'Kohima', 'Vijayawada']);
   assert.ok(out.closed.length > 0);
 });
 
 test('cli: a partial year never claims to cover every region', () => {
-  const sunday = run('2027-01-03');
+  const sunday = run('2021-01-03');
   assert.equal(sunday.status, 0, sunday.stderr);
   assert.doesNotMatch(sunday.stdout, /everywhere/);
-  assert.match(sunday.stdout, /closed in 30 of 30 RBI regions with data:/);
-  assert.match(sunday.stdout, /No 2027 data for: Belapur, Bhopal, Chandigarh, Srinagar/);
-  assert.match(run('2027-01-04').stdout, /with data/);
+  assert.match(sunday.stdout, /closed in 31 of 31 RBI regions with data:/);
+  assert.match(sunday.stdout, /No 2021 data for: Itanagar, Kohima, Vijayawada/);
+  assert.match(run('2021-01-04').stdout, /with data/);
 });
 
 test('cli: a complete year has no noData regions', () => {
   assert.deepEqual(JSON.parse(run('2026-03-15', '--json').stdout).noData, []);
+  assert.deepEqual(JSON.parse(run('2027-01-03', '--json').stdout).noData, []);
   assert.equal(run('2026-03-15').stdout.trim(), '2026-03-15: banks closed everywhere (Sunday)');
 });
 
