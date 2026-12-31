@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+
+- Added 2027 bank holidays for Belapur, Bhopal, Chandigarh and Srinagar. 2027 now covers all 34 RBI offices.
+- Updated 2027 holiday names to match RBI's current list.
+
 ## 1.1.3
 
 - Fixed Itanagar, Kohima and Vijayawada reporting banks open on every weekday holiday in 2020-2022. RBI's matrix has no holidays for them in those years, so lookups now throw `BankHolidayDataError`.
